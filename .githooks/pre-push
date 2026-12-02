@@ -1,0 +1,7 @@
+#!/bin/sh
+# Runs Go unit tests before every push. Skip once with: git push --no-verify
+echo "pre-push: running go test ./..."
+if ! go test ./...; then
+  echo "pre-push: tests failed, push aborted."
+  exit 1
+fi
